@@ -59,6 +59,7 @@ public class SolicitudRepository {
         return null;
     }
 
+    //buscar por especialidad
     public List<Solicitud> obtenerPorEspecialidad(String especialidad){
         List<Solicitud> resultado = new ArrayList<>();
         for (Solicitud solicitud : listaSolicitud){
@@ -69,6 +70,7 @@ public class SolicitudRepository {
         return resultado;
     }
 
+    //buscar por estado
     public List<Solicitud> obtenerPorEstado(String estado){
         List<Solicitud> resultado = new ArrayList<>();
         for (Solicitud solicitud : listaSolicitud){

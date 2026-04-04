@@ -19,6 +19,11 @@ public class PacienteRepository {
         listaPacientes.add(new Paciente(3, "Fabian Ortega", "23213928-4", "Fabian@gmail.com", "938293281"));
         listaPacientes.add(new Paciente(4, "Felipe Carcamos", "20123324-4", "Felipe@gmail.com", "923842718"));
         listaPacientes.add(new Paciente(5, "Ivan Guerrera", "18239234-5", "Ivan@gmail.com", "984392819"));
+        listaPacientes.add(new Paciente(6, "Dania Alfalfa", "19463273-4", "Dania@gmail.com", "938293222"));
+        listaPacientes.add(new Paciente(7, "Cristopher Campos", "19463275-9", "Cristopher@gmail.com", "983293021"));
+        listaPacientes.add(new Paciente(8, "Luis Guerra", "10463285-5", "Luis@gmail.com", "944293241"));
+        listaPacientes.add(new Paciente(9, "Martin Uribe", "20382942-1", "Martin@gmail.com", "933923401"));
+        listaPacientes.add(new Paciente(10, "Diego Soto", "19324234-k", "Diego@gmail.com", "999871627"));
     }
 
     //Metodo que devuelve lista de listaPacientes
@@ -35,20 +40,23 @@ public class PacienteRepository {
         return null;
     }
 
+    //buscar por rut
     public Paciente obtenerPorRut(String rut){
         for (Paciente paciente : listaPacientes){
-            if (paciente.getRut().equals(rut)){
+            if (paciente.getRut().equalsIgnoreCase(rut)){
                 return paciente;
             }
         }
         return null;
     }
 
+    //guardar paciente
     public Paciente guardar(Paciente paciente){
         listaPacientes.add(paciente);
         return paciente;
     }
 
+    //actualizar paciente
     public Paciente actualizar(Paciente paciente){
         int id = 0;
         int idPosicion = 0;
@@ -68,10 +76,12 @@ public class PacienteRepository {
         return paciente1;
     }
 
+    //eliminar paciente
     public void eliminar(int id){
         listaPacientes.removeIf(paciente -> paciente.getId() == id);
     }
 
+    //listar pacientes
     public int totalPacientes(){
         return listaPacientes.size();
     }

@@ -15,10 +15,9 @@ public class Solicitud {
 
     private int id;
 
-    @NotNull(message = "Debe ingresar un paciente.")
-    private Paciente paciente;
+    @Min(value = 1, message = "Debe ingresar un ID de paciente válido.")
+    private int idPaciente;
 
-    @NotBlank(message = "Es obligación ingresar un nombre.")
     private String nombrePaciente;
 
     @NotBlank(message = "La especialidad es obligatoria")
